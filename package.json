@@ -1,0 +1,43 @@
+{
+  "name": "dept-cost-attribution-analyzer",
+  "version": "1.0.0",
+  "description": "科室月均次费用贡献因子归因分解器",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "dept-cost-attribution-analyzer": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "ts-mocha --recursive 'test/**/*.ts'",
+    "start": "node dist/cli/index.js",
+    "analyze": "node dist/cli/index.js analyze",
+    "report": "node dist/cli/index.js report",
+    "export": "node dist/cli/index.js export"
+  },
+  "keywords": [
+    "hospital",
+    "cost-analysis",
+    "attribution",
+    "drg",
+    "medical"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "csv-parse": "^5.5.6",
+    "xlsx": "^0.18.5",
+    "echarts": "^5.5.0",
+    "cli-table3": "^0.6.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "@types/node": "^20.11.0",
+    "mocha": "^10.2.0",
+    "chai": "^4.4.1",
+    "ts-mocha": "^10.0.0",
+    "@types/mocha": "^10.0.6",
+    "@types/chai": "^4.3.11"
+  }
+}

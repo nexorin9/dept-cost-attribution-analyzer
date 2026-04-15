@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {"categoryNameKeyword": "药", "factorType": "drug"},
+    {"categoryCodePrefix": "YP", "factorType": "drug"},
+    {"categoryCodePrefix": "01", "factorType": "drug"},
+    {"categoryNameKeyword": "材", "factorType": "consumable"},
+    {"categoryNameKeyword": "耗材", "factorType": "consumable"},
+    {"categoryNameKeyword": "植入", "factorType": "consumable"},
+    {"categoryNameKeyword": "介入", "factorType": "consumable"},
+    {"categoryCodePrefix": "02", "factorType": "consumable"},
+    {"categoryCodePrefix": "HC", "factorType": "consumable"},
+    {"categoryNameKeyword": "手术", "factorType": "operation"},
+    {"categoryNameKeyword": "操作", "factorType": "operation"},
+    {"categoryNameKeyword": "麻醉", "factorType": "operation"},
+    {"categoryCodePrefix": "03", "factorType": "operation"},
+    {"categoryNameKeyword": "检验", "factorType": "examination"},
+    {"categoryNameKeyword": "检查", "factorType": "examination"},
+    {"categoryNameKeyword": "化验", "factorType": "examination"},
+    {"categoryNameKeyword": "放射", "factorType": "examination"},
+    {"categoryNameKeyword": "影像", "factorType": "examination"},
+    {"categoryNameKeyword": "超声", "factorType": "examination"},
+    {"categoryCodePrefix": "04", "factorType": "examination"},
+    {"categoryNameKeyword": "床位", "factorType": "bed_nursing"},
+    {"categoryNameKeyword": "护理", "factorType": "bed_nursing"},
+    {"categoryNameKeyword": "诊察", "factorType": "bed_nursing"},
+    {"categoryCodePrefix": "05", "factorType": "bed_nursing"}
+  ],
+  "defaultFactor": "other"
+}

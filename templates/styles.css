@@ -1,0 +1,370 @@
+/**
+ * 科室月均次费用归因分析报告 - 样式文件
+ * 中式 B 端风格：浅灰背景、白色卡片、蓝色主色调、表格斑马纹、响应式布局
+ */
+
+/* CSS 变量与主题色 */
+:root {
+  --primary-color: #1890ff;
+  --primary-dark: #096dd9;
+  --primary-light: #40a9ff;
+  --success-color: #52c41a;
+  --danger-color: #ff4d4f;
+  --warning-color: #faad14;
+  --text-primary: #1a1a1a;
+  --text-secondary: #333;
+  --text-muted: #666;
+  --text-light: #999;
+  --bg-page: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-section: #fafafa;
+  --border-color: #e8e8e8;
+  --border-light: #f0f0f0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+  padding: 20px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* 报告容器 */
+.report-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 报告头部 */
+.report-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  padding: 24px 32px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  margin-bottom: 0;
+}
+
+.report-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.report-meta {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.report-meta span {
+  margin-right: 8px;
+}
+
+/* 报告主体 */
+.report-body {
+  background: var(--bg-card);
+  padding: 24px 32px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* 区块标题 */
+.summary-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* 摘要卡片网格 */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.summary-card-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary-card-value.positive {
+  color: var(--success-color);
+}
+
+.summary-card-value.negative {
+  color: var(--danger-color);
+}
+
+.summary-card-sub {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* 主要驱动因子 */
+.top-factors {
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.top-factors-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.top-factor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.top-factor-item:last-child {
+  border-bottom: none;
+}
+
+.top-factor-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.top-factor-contribution {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.top-factor-contribution.positive {
+  color: var(--success-color);
+}
+
+.top-factor-contribution.negative {
+  color: var(--danger-color);
+}
+
+/* 图表区块 */
+.chart-section {
+  margin-bottom: 24px;
+}
+
+.chart-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#waterfallChart {
+  width: 100%;
+  height: 400px;
+}
+
+.legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.legend-positive { background-color: #52c41a; }
+.legend-negative { background-color: #ff4d4f; }
+.legend-total { background-color: #1890ff; }
+
+/* 表格区块 */
+.table-section {
+  margin-bottom: 24px;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.detail-table th {
+  background: var(--bg-section);
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 2px solid var(--border-color);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.detail-table th:hover {
+  background: #f0f0f0;
+}
+
+.detail-table th.sort-active {
+  color: var(--primary-color);
+}
+
+.detail-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.detail-table tr:hover {
+  background: var(--bg-section);
+}
+
+/* 表格斑马纹 */
+.detail-table tr:nth-child(even) {
+  background: #fcfcfc;
+}
+
+.detail-table tr:nth-child(even):hover {
+  background: #f5f5f5;
+}
+
+/* 趋势徽章 */
+.trend-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.trend-badge.increase {
+  background: #f6ffed;
+  color: var(--success-color);
+  border: 1px solid #b7eb8f;
+}
+
+.trend-badge.decrease {
+  background: #fff1f0;
+  color: var(--danger-color);
+  border: 1px solid #ffccc7;
+}
+
+/* 验证信息 */
+.validation-info {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 16px;
+  text-align: right;
+}
+
+/* 响应式布局 */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .report-header {
+    padding: 16px 20px;
+  }
+
+  .report-body {
+    padding: 16px 20px;
+  }
+
+  .report-title {
+    font-size: 20px;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .summary-card-value {
+    font-size: 20px;
+  }
+
+  .detail-table {
+    font-size: 12px;
+  }
+
+  .detail-table th,
+  .detail-table td {
+    padding: 8px 4px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .report-meta {
+    font-size: 12px;
+  }
+
+  .report-meta span {
+    display: block;
+    margin-bottom: 4px;
+  }
+}

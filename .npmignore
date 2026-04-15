@@ -1,0 +1,22 @@
+# Source files
+src/
+test/
+tsconfig.json
+
+# Development files
+*.ts
+!*.d.ts
+*.map
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs and cache
+logs/
+*.log
+
+# Local config
+.env
+.env.local
